@@ -1,0 +1,11 @@
+{
+  "name": "article-wizard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Admin page to create a draft article from a set of images",
+  "strapi": {
+    "kind": "plugin",
+    "name": "article-wizard",
+    "displayName": "Article wizard"
+  }
+}

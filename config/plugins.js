@@ -1,4 +1,8 @@
 module.exports = ({ env }) => ({
+  'article-wizard': {
+    enabled: true,
+    resolve: './src/plugins/article-wizard',
+  },
   upload: {
     config: {
       security: {
