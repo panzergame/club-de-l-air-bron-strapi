@@ -32,6 +32,80 @@ npm run build
 yarn build
 ```
 
+## 🔧 Configuration
+
+La configuration se fait par variables d'environnement. En local, copier `.env.example` vers `.env` puis adapter les valeurs.
+
+### Secrets Strapi
+
+| Variable | Rôle |
+|---|---|
+| `APP_KEYS` | Clés de signature des sessions, séparées par des virgules |
+| `API_TOKEN_SALT` | Sel des jetons d'API |
+| `ADMIN_JWT_SECRET` | Secret des sessions du panneau d'administration |
+| `TRANSFER_TOKEN_SALT` | Sel des jetons de transfert |
+| `JWT_SECRET` | Secret des jetons du plugin Users & Permissions |
+| `ENCRYPTION_KEY` | Clé de chiffrement des données sensibles stockées |
+
+Générer chaque valeur avec :
+
+```
+openssl rand -base64 32
+```
+
+Ne jamais réutiliser les valeurs de `.env.example` en production.
+
+### Serveur
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `HOST` | `0.0.0.0` | Adresse d'écoute |
+| `PORT` | `1337` | Port d'écoute |
+| `MY_HEROKU_URL` | — | URL publique de l'application (production uniquement) |
+
+### Base de données
+
+En développement, SQLite est utilisé par défaut (`.tmp/data.db`) ; `DATABASE_CLIENT` permet de choisir `mysql` ou `postgres`.
+
+En production, PostgreSQL est obligatoire :
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `DATABASE_URL` | — | Chaîne de connexion PostgreSQL |
+| `DATABASE_SSL` | `false` | Active TLS vers la base |
+| `DATABASE_SSL_REJECT_UNAUTHORIZED` | `true` | Refuse les certificats non vérifiables |
+| `DATABASE_SCHEMA` | `public` | Schéma PostgreSQL |
+| `DATABASE_POOL_MIN` / `DATABASE_POOL_MAX` | `2` / `10` | Taille du pool de connexions |
+
+### E-mail (SMTP)
+
+Utilisé pour notifier le secrétariat à chaque message du formulaire de contact.
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `SMTP_HOST` | — | Serveur SMTP |
+| `SMTP_PORT` | `465` | Port SMTP |
+| `SMTP_SECURE` | `true` | `true` pour TLS implicite (465), `false` pour STARTTLS (587) |
+| `SMTP_USERNAME` / `SMTP_PASSWORD` | — | Identifiants SMTP |
+| `SMTP_FROM` | — | Adresse d'expédition et de réponse par défaut |
+| `CONTACT_TO` | `secretariat@clubdelair.fr` | Destinataire des messages de contact |
+
+Si l'envoi échoue, le message reste enregistré dans *Message de contact* et l'erreur apparaît dans les logs (`saved but email failed`).
+
+### Permissions
+
+Après une première installation, dans le panneau d'administration : **Settings → Users & Permissions → Roles → Public → Contact-message**, cocher **`create`** puis enregistrer. Sans cela, `POST /api/contact-messages` renvoie `403`.
+
+Vérification sans créer de message ni envoyer d'e-mail (le champ piège `website` rempli fait ignorer la requête) :
+
+```
+curl -X POST https://strapi.clubdelair.fr/api/contact-messages \
+  -H 'Content-Type: application/json' \
+  -d '{"data":{"nom":"test","email":"test@example.com","sujet":"test","message":"test","website":"x"}}'
+```
+
+Réponse attendue : `200 {"data":null}`.
+
 ## ⚙️ Deployment
 
 Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
