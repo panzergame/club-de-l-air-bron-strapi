@@ -22,10 +22,15 @@ module.exports = createCoreController('api::contact-message.contact-message', ({
     // Saved before sending so a message survives an SMTP outage.
     const response = await super.create(ctx);
     const { nom, email, sujet, message } = response.data;
+    const cc = (process.env.CONTACT_CC || '')
+      .split(',')
+      .map((address) => address.trim())
+      .filter(Boolean);
 
     try {
       await strapi.plugin('email').service('email').send({
         to: process.env.CONTACT_TO || 'secretariat@clubdelair.fr',
+        ...(cc.length && { cc }),
         replyTo: email,
         subject: `[Site] ${sujet}`.replace(/[\r\n]+/g, ' '),
         text: `Message de ${nom} <${email}> :\n\n${message}`,
