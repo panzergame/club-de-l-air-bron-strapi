@@ -46,6 +46,10 @@
     "auteur": {
       "type": "string",
       "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titre"
     }
   }
 }
