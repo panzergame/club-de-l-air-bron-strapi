@@ -88,7 +88,7 @@ Utilisé pour notifier le secrétariat à chaque message du formulaire de contac
 | `SMTP_SECURE` | `true` | `true` pour TLS implicite (465), `false` pour STARTTLS (587) |
 | `SMTP_USERNAME` / `SMTP_PASSWORD` | — | Identifiants SMTP |
 | `SMTP_FROM` | — | Adresse d'expédition et de réponse par défaut |
-| `CONTACT_TO` | `secretariat@clubdelair.fr` | Destinataire des messages de contact |
+| `CONTACT_TO` | `contact@clubdelair.fr` | Destinataire des messages de contact |
 | `CONTACT_CC` | — | Destinataires en copie, séparés par des virgules (vide : pas de copie) |
 
 Si l'envoi échoue, le message reste enregistré dans *Message de contact* et l'erreur apparaît dans les logs (`saved but email failed`).

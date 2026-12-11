@@ -29,7 +29,7 @@ module.exports = createCoreController('api::contact-message.contact-message', ({
 
     try {
       await strapi.plugin('email').service('email').send({
-        to: process.env.CONTACT_TO || 'secretariat@clubdelair.fr',
+        to: process.env.CONTACT_TO || 'contact@clubdelair.fr',
         ...(cc.length && { cc }),
         replyTo: email,
         subject: `[Site] ${sujet}`.replace(/[\r\n]+/g, ' '),
