@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_exposition_lieus",
+  "info": {
+    "displayName": "Lieu",
+    "description": "Salle et adresse, les coordonnées placent la carte"
+  },
+  "options": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "adresse": {
+      "type": "string",
+      "required": true
+    },
+    "codePostal": {
+      "type": "string",
+      "required": true
+    },
+    "ville": {
+      "type": "string",
+      "required": true
+    },
+    "latitude": {
+      "type": "decimal",
+      "required": true
+    },
+    "longitude": {
+      "type": "decimal",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_exposition_jours",
+  "info": {
+    "displayName": "Jour",
+    "description": "Une journée d'ouverture, avec ses heures"
+  },
+  "options": {},
+  "attributes": {
+    "debut": {
+      "type": "datetime",
+      "required": true
+    },
+    "fin": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}

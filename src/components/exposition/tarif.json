@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_exposition_tarifs",
+  "info": {
+    "displayName": "Tarif",
+    "description": "Un prix d'entrée, 0 pour une entrée gratuite"
+  },
+  "options": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "prix": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    }
+  }
+}
