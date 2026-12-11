@@ -93,6 +93,12 @@ Utilisé pour notifier le secrétariat à chaque message du formulaire de contac
 
 Si l'envoi échoue, le message reste enregistré dans *Message de contact* et l'erreur apparaît dans les logs (`saved but email failed`).
 
+### Traduction anglaise
+
+Les articles, expositions et *Notre exposition* sont localisés : français par défaut, anglais en plus. Au premier démarrage avec cette configuration, le français devient la langue par défaut et les entrées existantes, que Strapi a marquées en anglais en activant la localisation, sont repassées en français (`[locales]` dans les logs).
+
+Les versions anglaises se saisissent dans l'onglet *English (en)* ; sans elles, le site affiche le texte français avec un avertissement sur les pages anglaises.
+
 ### Permissions
 
 Après une première installation, dans le panneau d'administration : **Settings → Users & Permissions → Roles → Public → Contact-message**, cocher **`create`** puis enregistrer. Sans cela, `POST /api/contact-messages` renvoie `403`.
