@@ -71,10 +71,11 @@
     },
     "affiche": {
       "type": "media",
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "allowedTypes": [
-        "images"
+        "images",
+        "files"
       ],
       "pluginOptions": {
         "i18n": {
